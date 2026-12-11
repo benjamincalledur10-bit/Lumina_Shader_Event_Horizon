@@ -22,7 +22,9 @@ Use one of the official distribution pages:
 - [Modrinth](https://modrinth.com/shader/lumina-shader-event-horizon)
 - [CurseForge](https://www.curseforge.com/minecraft/shaders/lumina-shaders-event-horizon)
 
-The current stable release is **v1.4.0**, targeting Minecraft **1.8 through 26.3**.
+The current stable release is **v1.4.0**. The development branch extends the
+Minecraft compatibility target from **1.8–26.3** to **1.8–26.4**; published
+release artifacts are unchanged.
 Keep downloaded `.zip` files compressed when installing them.
 
 ## Highlights
@@ -46,18 +48,22 @@ Keep downloaded `.zip` files compressed when installing them.
 
 | Component | Support |
 | --- | --- |
-| Game | Minecraft: Java Edition 1.8 through 26.3 |
+| Game | Minecraft: Java Edition 1.8 through 26.4 |
 | Shader loaders | Iris for modern versions; OptiFine for supported legacy versions |
 | Rendering profiles | Potato, Very Low, Low, Medium, High, Very High, Ultra |
 
 [Iris](https://www.irisshaders.dev/) is recommended for modern Minecraft
-versions, including 26.3. Install a loader build matching your Minecraft version;
+versions, including the 26.4 development target (Iris 1.12.4). Install a loader
+build matching your Minecraft version;
 the shader pack does not run in vanilla Minecraft without a shader loader.
 The same pack contains legacy and modern rendering paths, selected automatically.
 Individual effects depend on loader and hardware capabilities.
 
-The 1.3.9 compatibility changes have static validation; in-game verification across
-the full version range is still pending. Performance depends on resolution,
+The 26.4 compatibility target has preprocessing, GLSL compilation and isolated
+macOS OpenGL regression coverage. See [26.4 validation](docs/MINECRAFT_26_4.md).
+Full Minecraft 26.4 playthroughs, Iris's Vulkan backend and optional mod runtime
+combinations remain unverified; this is not a claim of complete certification.
+Performance depends on resolution,
 render distance, selected profile, resource packs, and GPU.
 
 ## Installation

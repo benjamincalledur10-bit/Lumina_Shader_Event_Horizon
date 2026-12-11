@@ -353,7 +353,7 @@ def validate_compatibility(errors: list[str]) -> None:
     if metadata.get("version") != "1.4.0":
         errors.append("canonical pack version must be exactly 1.4.0")
     if metadata.get("description") != (
-        "Lumina Shader Event Horizon v1.4.0 (compatible from 1.8 to 26.3)"
+        "Lumina Shader Event Horizon v1.4.0 (compatible from 1.8 to 26.4)"
     ):
         errors.append("canonical compatibility description is out of date")
 
@@ -361,7 +361,7 @@ def validate_compatibility(errors: list[str]) -> None:
     # This is a mapping check, not a claim of in-game or GPU validation.
     source = (SHADER_ROOT / "block.properties").read_text()
     versions = [10800, 10809, 11202, 11300, 12104, 12105, 12111,
-                260100, 260200, 260300]
+                260100, 260200, 260300, 260400]
     for version in versions:
         active = [True]
         mappings: dict[int, list[str]] = {}

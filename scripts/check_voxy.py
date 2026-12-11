@@ -74,7 +74,7 @@ MAIN = """void main(){voxy_emitFragment(VoxyFragmentParameters(testColour,vec2(0
 
 
 def preprocess(path, opts=None, *, voxy=3, mac=False, dh=False, custom_images=False):
-    prelude = "#define MC_VERSION 260300\n#define IS_IRIS\n#define IRIS_VERSION 10900\n"
+    prelude = f"#define MC_VERSION {water.MC_VERSION}\n#define IS_IRIS\n#define IRIS_VERSION {water.IRIS_VERSION}\n"
     if voxy is not None:
         prelude += f"#define VOXY {voxy}\n"
     if mac:

@@ -2,6 +2,7 @@
 """Preprocess water shader variants across dimensions, profiles and reflection modes."""
 
 import itertools
+import os
 import re
 import shutil
 import subprocess
@@ -11,6 +12,9 @@ ROOT = (
     Path(__file__).resolve().parents[1]
     / "Lumina_Event_Horizon_v1.3.7_Real_Extracted/shaders"
 )
+MC_VERSION = int(os.environ.get("LUMINA_MC_VERSION", "260400"))
+IRIS_VERSION = int(os.environ.get("LUMINA_IRIS_VERSION", "11204"))
+
 properties = (ROOT / "shaders.properties").read_text()
 profiles = {
     name: dict(token.split("=", 1) for token in settings.split())
@@ -35,7 +39,7 @@ def expand(path, options):
                 "\n#define " + key + " " + str(value),
                 source,
             )
-    source = re.sub(r"(?m)^\s*#version[^\n]*", "", source)
+    source = re.sub(r"(?m)^\s*#(?:version|extension)[^\n]*", "", source)
     return re.sub(
         r'(?m)^\s*#include\s+"([^"]+)"',
         lambda match: expand(ROOT / match[1].lstrip("/"), options),
@@ -43,8 +47,9 @@ def expand(path, options):
     )
 
 
-def preprocess(path, options, platform="mac", version=260300):
-    prelude = f"#define MC_VERSION {version}\n#define DISTANT_HORIZONS\n"
+def preprocess(path, options, platform="mac", version=MC_VERSION):
+    prelude = (f"#define MC_VERSION {version}\n#define IRIS_VERSION {IRIS_VERSION}\n"
+               "#define IS_IRIS\n#define DISTANT_HORIZONS\n")
     if platform == "mac":
         prelude += "#define MC_OS_MAC\n"
     else:
@@ -88,7 +93,7 @@ for dimension, profile, style, reflection, path, suffix in itertools.product(
 # Modern WSR/colored-lighting and legacy compatibility branches.
 for platform, version, profile, style, path in itertools.product(
     ("mac", "other"),
-    (10800, 11300, 260300),
+    (10800, 11300, 260300, 260400),
     ("POTATO", "ULTRA"),
     (1, 3),
     ("gbuffers_water", "dh_water"),
@@ -97,5 +102,5 @@ for platform, version, profile, style, path in itertools.product(
     preprocess(ROOT / "world0" / f"{path}.fsh", options, platform, version)
     count += 1
 print(
-    f"Water preprocessing passed: {count} configurations, including profile/sky-only/DH/legacy/WSR paths."
+    f"Water preprocessing passed (MC={MC_VERSION}, Iris={IRIS_VERSION}): {count} configurations, including profile/sky-only/DH/legacy/WSR paths."
 )

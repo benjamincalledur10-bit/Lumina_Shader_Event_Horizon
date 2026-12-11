@@ -37,7 +37,7 @@ water = (root / "lib/materials/specificMaterials/translucents/water.glsl").read_
 MATERIAL_FIXTURE = r"""
 #define texture2D texture
 #define texture2DLod textureLod
-#define MC_VERSION 11300
+#define MC_VERSION 260400
 #define DETAIL_QUALITY 2
 #define SHADOW_QUALITY 1
 #define WATERCOLOR_MODE 3

@@ -17,7 +17,7 @@ def preprocess(path, options, platform="mac"):
     expanded = re.sub(r"(?m)^\s*#extension[^\n]*", "", water.expand(path, options))
     return subprocess.run(
         water.command,
-        input="#define MC_VERSION 260300\n#define DISTANT_HORIZONS\n#define IRIS_FEATURE_CUSTOM_IMAGES\n#define IS_IRIS\n#define MC_RENDER_STAGE_TERRAIN_SOLID 1\n#define MC_RENDER_STAGE_TERRAIN_TRANSLUCENT 2\n#define MC_RENDER_STAGE_TERRAIN_CUTOUT 3\n#define MC_RENDER_STAGE_TERRAIN_CUTOUT_MIPPED 4\n"
+        input=f"#define MC_VERSION {water.MC_VERSION}\n#define IRIS_VERSION {water.IRIS_VERSION}\n#define DISTANT_HORIZONS\n#define IRIS_FEATURE_CUSTOM_IMAGES\n#define IS_IRIS\n#define MC_RENDER_STAGE_TERRAIN_SOLID 1\n#define MC_RENDER_STAGE_TERRAIN_TRANSLUCENT 2\n#define MC_RENDER_STAGE_TERRAIN_CUTOUT 3\n#define MC_RENDER_STAGE_TERRAIN_CUTOUT_MIPPED 4\n"
         + expanded,
         text=True,
         capture_output=True,

@@ -13,9 +13,20 @@ permissions:
 
 jobs:
   validate:
-    name: Validate canonical Lumina Event Horizon
+    name: Validate MC ${{ matrix.minecraft }} / Iris ${{ matrix.iris }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - minecraft: 260300
+            iris: 10900
+          - minecraft: 260400
+            iris: 11204
+    env:
+      LUMINA_MC_VERSION: ${{ matrix.minecraft }}
+      LUMINA_IRIS_VERSION: ${{ matrix.iris }}
 
     steps:
       - name: Check out repository
@@ -48,6 +59,10 @@ jobs:
 
       - name: Preprocess water and compile Voxy integration
         run: python3 scripts/check_voxy.py
+
+      - name: Check 26.4 visual calculation parity
+        if: matrix.minecraft == 260400
+        run: python3 scripts/check_26_4_compatibility.py
 
       - name: Compile rain and solar regression variants
         run: python3 scripts/check_rain_solar_preprocess.py

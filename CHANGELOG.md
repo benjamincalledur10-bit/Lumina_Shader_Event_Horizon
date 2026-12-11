@@ -2,6 +2,18 @@
 
 All notable changes to Lumina Event Horizon are documented in this file.
 
+## [Unreleased]
+
+### Compatibility and validation
+
+- Extend the development compatibility target to Minecraft 26.4 / Iris 1.12.4,
+  including block mappings, water, rain/solar and experimental Voxy contract tests.
+- Run both 26.3 / Iris 1.9 and 26.4 / Iris 1.12.4 in Actions. Add a comparison of
+  preprocessed rendering calculations between 26.3 and 26.4; preserve all GLSL
+  rendering code, defaults and quality profiles.
+- Move the native water GPU fixture to MC_VERSION=260400. Actual Minecraft 26.4,
+  Vulkan and optional mod runtime validation remain pending; see docs/MINECRAFT_26_4.md.
+
 ## [1.4.0] - 2026-11-16
 
 # 🌌 Lumina Event Horizon v1.4.0 — Worlds in Motion

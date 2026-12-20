@@ -4,6 +4,65 @@ All notable changes to Lumina Event Horizon are documented in this file.
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-20
+
+# 🌌 Lumina Shader – Event Horizon | Performance & Compatibility Update
+
+This update brings support for Minecraft 26.4 and 26.4.1, improves reflection performance, and reduces unnecessary GPU calculations while preserving Lumina’s visual quality.
+
+## 🎮 Minecraft 26.4 Compatibility
+
+- Added compatibility validation for Minecraft Java Edition 26.4.
+- Added testing support for Iris Shaders 1.12.4.
+- Confirmed in-game functionality on Minecraft 26.4.1.
+- Updated compatibility documentation and version information.
+
+## 🪞 Reflection Optimizations
+
+- Optimized reflection rendering to reduce unnecessary GPU workload.
+- Skipped sky, sunlight, and cloud calculations when they contribute nothing to the final reflection.
+- Eliminated redundant reflection distance calculations.
+- Reflection distance is now calculated only once after ray tracing completes.
+- Preserved reflection quality, sampling counts, and existing visual settings.
+
+## ⚡ Performance Improvements
+
+- Reduced redundant shader calculations.
+- Improved GPU efficiency during reflection rendering.
+- Maintained existing quality presets and default settings.
+- Initial in-game observations showed an increase from 67 to 70 FPS (+4.5%). Actual performance improvements may vary depending on hardware and rendering conditions, as testing conditions were not identical.
+
+## 🛠️ Stability & Development
+
+- Synchronized the development branch with the latest changes from main.
+- Preserved existing development improvements.
+- Updated the downloadable shader package.
+- Refreshed technical documentation.
+
+## ✅ Automated Validation
+
+- Successfully passed 10,368 graphical comparisons.
+- Passed local shader compilation tests.
+- Verified visual consistency after reflection optimizations.
+- Preserved existing sample counts, rendering quality, and configuration options.
+
+## 🌍 Compatibility
+
+- Minecraft Java Edition 1.8–26.4.1.
+- Iris Shaders, including 1.12.4.
+- Compatible OptiFine versions.
+- Windows, Linux, and macOS.
+
+✨ The same cinematic experience, with fewer unnecessary calculations.
+
+Thank you for supporting Lumina Shader – Event Horizon and helping us continue improving performance, compatibility, and visual quality. 💜
+
+🐛 Found a bug or have a suggestion?
+
+[Report an issue on GitHub](https://github.com/benjamincalledur10-bit/Lumina_Shader_Event_Horizon/issues)
+
+### Technical development notes
+
 ### Performance
 
 - Skip Overworld sky, sun and reflected sky effects when the existing sky-light

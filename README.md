@@ -22,9 +22,8 @@ Use one of the official distribution pages:
 - [Modrinth](https://modrinth.com/shader/lumina-shader-event-horizon)
 - [CurseForge](https://www.curseforge.com/minecraft/shaders/lumina-shaders-event-horizon)
 
-The current stable release is **v1.4.0**. The development branch extends the
-Minecraft compatibility target from **1.8–26.3** to **1.8–26.4**; published
-release artifacts are unchanged.
+The current stable release is **v1.4.1 — Performance & Compatibility Update**,
+targeting Minecraft **1.8–26.4.1**.
 Keep downloaded `.zip` files compressed when installing them.
 
 ## Highlights
@@ -48,12 +47,12 @@ Keep downloaded `.zip` files compressed when installing them.
 
 | Component | Support |
 | --- | --- |
-| Game | Minecraft: Java Edition 1.8 through 26.4 |
+| Game | Minecraft: Java Edition 1.8 through 26.4.1 |
 | Shader loaders | Iris for modern versions; OptiFine for supported legacy versions |
 | Rendering profiles | Potato, Very Low, Low, Medium, High, Very High, Ultra |
 
 [Iris](https://www.irisshaders.dev/) is recommended for modern Minecraft
-versions, including the 26.4 development target (Iris 1.12.4). Install a loader
+versions, including 26.4 (Iris 1.12.4) and 26.4.1 (Iris 1.12.5). Install a loader
 build matching your Minecraft version;
 the shader pack does not run in vanilla Minecraft without a shader loader.
 The same pack contains legacy and modern rendering paths, selected automatically.
@@ -61,8 +60,9 @@ Individual effects depend on loader and hardware capabilities.
 
 The 26.4 compatibility target has preprocessing, GLSL compilation and isolated
 macOS OpenGL regression coverage. See [26.4 validation](docs/MINECRAFT_26_4.md).
-Full Minecraft 26.4 playthroughs, Iris's Vulkan backend and optional mod runtime
-combinations remain unverified; this is not a claim of complete certification.
+Minecraft 26.4.1 functionality has been confirmed by the maintainer in-game on
+Apple M4 / Iris 1.12.5 / MoltenVK. Full scenario coverage, all GPU/OS combinations
+and optional mod runtimes remain unverified.
 Performance depends on resolution,
 render distance, selected profile, resource packs, and GPU.
 
@@ -70,7 +70,7 @@ render distance, selected profile, resource packs, and GPU.
 
 1. Install [Iris](https://www.irisshaders.dev/) or a compatible OptiFine
    version.
-2. Download `Lumina_Event_Horizon.v1.4.0.zip` from an official source above.
+2. Download `Lumina_Event_Horizon.v1.4.1.zip` from an official source above.
 3. Open Minecraft and go to **Options > Video Settings > Shader Packs**.
 4. Open the shader-pack folder and place the downloaded ZIP inside it. Do not
    extract the archive.
@@ -107,8 +107,10 @@ Visual verification in Minecraft is still pending.
 
 ## Development
 
-**v1.4.0 — Worlds in Motion** includes the water, rain, shoreline and lighting
-changes documented in [CHANGELOG.md](CHANGELOG.md). Voxy remains experimental;
+**v1.4.1 — Performance & Compatibility Update** includes reflection optimizations
+and Minecraft 26.4/26.4.1 validation documented in [CHANGELOG.md](CHANGELOG.md).
+See [performance validation](docs/PERFORMANCE.md) for the scope of the comparisons.
+Voxy remains experimental;
 its Windows/Linux runtime validation and broader frame-time testing are pending.
 
 - Published versions are pinned by release tags; `main` remains the baseline

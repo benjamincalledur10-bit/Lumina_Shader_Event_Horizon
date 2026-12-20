@@ -24,6 +24,8 @@ jobs:
             iris: 10900
           - minecraft: 260400
             iris: 11204
+          - minecraft: 260401
+            iris: 11205
     env:
       LUMINA_MC_VERSION: ${{ matrix.minecraft }}
       LUMINA_IRIS_VERSION: ${{ matrix.iris }}

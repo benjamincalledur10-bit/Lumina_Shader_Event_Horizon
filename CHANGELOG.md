@@ -4,6 +4,18 @@ All notable changes to Lumina Event Horizon are documented in this file.
 
 ## [Unreleased]
 
+### Performance
+
+- Skip Overworld sky, sun and reflected sky effects when the existing sky-light
+  weight is exactly zero, preserving the original terrain/colored-light blend
+  and alpha. Positive sky weights keep their complete reflection path.
+- Compute the ray-marched reflection distance once after tracing instead of at
+  each depth sample; retain zero distance when a ray exits before sampling.
+- Preserve sample/refinement budgets, texture resolution, quality defaults and
+  visual settings. Added native OpenGL comparison against the pre-optimization
+  development commit. A 5% Minecraft FPS improvement is a target, not a measured
+  result; controlled in-game measurements remain required.
+
 ### Compatibility and validation
 
 - Extend the development compatibility target to Minecraft 26.4 / Iris 1.12.4,

@@ -114,6 +114,7 @@ vec4 GetReflection(vec3 normalM, vec3 viewPos, vec3 nViewPos, vec3 playerPos, fl
                 viewPosRT = start + vector;
             }
             float hitDepth = 1.0;
+            bool sampledDepth = false;
             int sr = 0;
             float dist = 0.0;
             vec3 refPos = vec3(0.0);
@@ -129,7 +130,7 @@ vec4 GetReflection(vec3 normalM, vec3 viewPos, vec3 nViewPos, vec3 playerPos, fl
                 rfragpos = vec3(refPos.xy, texture2D(depthtex, refPos.xy).r);
                 hitDepth = rfragpos.z;
                 rfragpos = nvec3(gbufferProjectionInverse * vec4(rfragpos * 2.0 - 1.0, 1.0));
-                dist = length(start - rfragpos);
+                sampledDepth = true;
 
                 err = length(viewPosRT - rfragpos);
                 if (err * 0.33333 < length(vector)) {
@@ -143,6 +144,9 @@ vec4 GetReflection(vec3 normalM, vec3 viewPos, vec3 nViewPos, vec3 playerPos, fl
                 viewPosRT = start + tvector;
             }
 
+            // Only the final reconstructed point contributes to reflection distance.
+            // Preserve zero distance when the ray exits before its first depth read.
+            if (sampledDepth) dist = length(start - rfragpos);
             float lViewPosRT = length(rfragpos);
 
             // Finalizing Terrain Reflection and Alpha

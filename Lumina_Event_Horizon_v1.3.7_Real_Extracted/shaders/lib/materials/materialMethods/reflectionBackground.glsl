@@ -7,6 +7,19 @@ void AddBackgroundReflection(inout vec4 reflection, vec3 color, vec3 playerPos, 
         #elif defined DH_WATER
             waterSurface = mat == DH_BLOCK_WATER;
         #endif
+        #ifndef COMPOSITE
+            // Without sky light, all sky/sun/cloud terms are multiplied by zero.
+            // Keep the original terrain/colored-light reflection and its alpha.
+            if (skyLightFactor == 0.0) {
+                #if WATER_REFLECT_QUALITY >= 1
+                    vec3 unlitBackground = color * 0.5;
+                #else
+                    vec3 unlitBackground = waterSurface ? color * 0.5 : color;
+                #endif
+                reflection.rgb = mix(unlitBackground, reflection.rgb, reflection.a);
+                return;
+            }
+        #endif
         #if defined COMPOSITE || WATER_REFLECT_QUALITY >= 2
             vec3 skyReflection = GetSky(RVdotU, RVdotS, dither, isEyeInWater == 0, true);
         #else
